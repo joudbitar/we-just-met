@@ -31,7 +31,7 @@ Then open http://localhost:8000. Opening the file directly mostly works, but bro
 
 ## How it's built
 
-It's one HTML file with the CSS and JavaScript inside, about 60 KB, with no dependencies. I built it with Claude Code.
+It's one HTML file with the CSS and JavaScript inside, about 70 KB, with no dependencies. I built it with Claude Code.
 
 - The location lookup is the only request the page makes. It goes to [ipwho.is](https://ipwho.is), because a static page can't see its own visitor's IP address.
 - Installed apps are guessed from fonts. The page draws a word in Calibri, measures the width, and compares it to the fallback font.

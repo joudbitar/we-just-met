@@ -12,8 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23121517'/><rect x='14' y='40' width='72' height='20' fill='%23ff7a66'/></svg>">
 <style>
-:root{--bg:#eceff1;--ink:#111416;--dim:#293137;--key:#0a5a9c;--panel:#dfe5e8;--line:#c3cbd0;--bar:#111416;--hot:#c2210f;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#121517;--ink:#e8ecee;--dim:#dbe2e5;--key:#86c9ff;--panel:#1c2125;--line:#343c41;--bar:#e8ecee;--hot:#ff7a66}}
+:root{--bg:#090707;--ink:#f4eeee;--dim:#c9bebe;--key:#ff9d8f;--panel:#1a1010;--line:#3a2323;--bar:#ff3527;--hot:#ff4a3d;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
 main{max-width:860px;margin:0 auto;padding:0 24px 96px}
@@ -38,6 +37,24 @@ summary u{color:var(--key);text-underline-offset:4px;white-space:nowrap}
 .src a{color:var(--key);text-underline-offset:4px}
 .v{background-image:linear-gradient(var(--bar),var(--bar));background-repeat:no-repeat;background-position:right center;background-size:100% 100%;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;transition:background-size .7s cubic-bezier(.7,0,.2,1) .35s,color .01s linear .4s}
 .seen .v{background-size:0 100%;color:var(--hot)}
+#fp{--ink:#fff;--dim:#ffe1dc;--key:#fff;--line:#d8483c;--hot:#fff;margin:112px calc(50% - 50vw) 0;padding:88px max(24px,calc(50vw - 406px));background:#a80f08;color:var(--ink)}
+#fp h2{margin-top:0}
+#fp a{color:#fff}
+#fp+section h2{margin-top:96px}
+html{overflow-x:clip}
+.traits{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.traits li{display:grid;grid-template-columns:11em 1fr auto;gap:4px 20px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-size:20px}
+.traits span{color:var(--dim)}
+.traits b{font-weight:500;overflow-wrap:anywhere;min-width:0}
+.traits code,.code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.traits code{font-size:17px;color:var(--key)}
+.sum{margin:28px 0 0;font-size:21px;color:var(--dim)}
+.code{display:block;margin:12px 0 28px;padding:20px 24px;background:#090707;font-size:clamp(40px,9vw,84px);line-height:1.1;font-weight:700;letter-spacing:-.03em;color:#ff4a3d;overflow-wrap:anywhere}
+#again{font-size:19px;padding:9px 18px}
+#same{margin:14px 0 0;font-size:20px;min-height:1.55em;max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:44px 0 0}
+.stats strong{display:block;font-size:clamp(30px,4.6vw,42px);line-height:1.1;letter-spacing:-.02em}
+.stats p{margin:8px 0 0;font-size:18px;line-height:1.45;color:var(--dim)}
 .more,.more details{border:0}
 .more{margin-top:28px}
 .more summary{display:list-item;list-style:disclosure-closed inside;cursor:pointer;padding:10px 0;font-size:20px;font-weight:500;letter-spacing:0;line-height:1.4}
@@ -77,7 +94,7 @@ summary u{color:var(--key);text-underline-offset:4px;white-space:nowrap}
 .tools a{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--dim);font-size:20px}
 .tools strong{display:block;font-size:26px;letter-spacing:-.015em;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .tools a:hover strong{color:var(--hot)}
-@media (max-width:640px){.live{grid-template-columns:1fr}.cell+.cell{border-left:0}}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.traits li{grid-template-columns:1fr auto}.traits b{grid-column:1/-1;grid-row:2}.live{grid-template-columns:1fr}.cell+.cell{border-left:0}}
 .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:56px}
 .star{display:inline-flex;align-items:center;gap:10px;padding:11px 22px 11px 17px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;font-size:19px;font-weight:500;text-decoration:none;transition:border-color .2s}
 main{position:relative}
@@ -104,6 +121,21 @@ button:disabled{opacity:.7;cursor:default}
 <p>Websites know a lot more about you than you think. Scroll down to learn more.</p>
 </header>
 <section id="facts" aria-label="What your browser gave away"></section>
+<section id="fp" hidden>
+<h2>You can delete your cookies. We will still know it's you.</h2>
+<p class="sub">A cookie is a note a site leaves in your browser, and you can throw it away. Your fingerprint is made from how your device is set up, so there is nothing to throw away. This is yours so far.</p>
+<ul class="traits" id="traits"></ul>
+<p class="sum">Put together, they make one code. To this page, you are</p>
+<output class="code" id="code"></output>
+<button id="again" type="button">Delete what this page saved and work it out again</button>
+<p id="same" role="status"></p>
+<div class="stats">
+<div><strong>83.6%</strong><p>of the browsers the EFF tested had a fingerprint no other browser in the test shared.</p></div>
+<div><strong>1 in 286,777</strong><p>is the best chance that another browser picked at random has the same fingerprint as yours, going by that test.</p></div>
+<div><strong>65%</strong><p>of browsers whose fingerprint had changed were still matched to the old one, using a method its author called very crude.</p></div>
+</div>
+<p class="note">An update or a new screen can change your code. The test is from 2010 and used a longer list of fonts and plugins than this page does. Sources: <a href="https://coveryourtracks.eff.org/static/browser-uniqueness.pdf" target="_blank" rel="noopener">Eckersley 2010, EFF (PDF)</a>, <a href="https://www.w3.org/TR/fingerprinting-guidance/" target="_blank" rel="noopener">W3C, fingerprinting guidance</a>.</p>
+</section>
 <section id="likes-wrap" hidden>
 <h2>This will be used against you.</h2>
 <p class="sub">The FTC found that details like your location, and even how you move your mouse, can be used to set <a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer?lv=true" target="_blank" rel="noopener">the price you are shown</a>. Below is what we predict for you. Some of it will be wrong, but be careful the next time a price or an ad feels like it was meant for you.</p>
@@ -115,7 +147,7 @@ button:disabled{opacity:.7;cursor:default}
 <div class="live">
 <div class="cell wide trail"><canvas id="path" aria-hidden="true"></canvas><div class="over"><h3>Everywhere your pointer went</h3><div class="odo" id="m"></div></div><p class="note" id="pathnote">Move your pointer and it will be drawn here.</p></div>
 <div class="cell"><h3>Time here</h3><div class="odo" id="t"></div><div class="ticks" id="ticks" aria-hidden="true"></div></div>
-<div class="cell"><h3>How far you scrolled</h3><div class="odo" id="s"></div><div class="fill" aria-hidden="true"><div id="fill"></div></div></div>
+<div class="cell"><h3>How far down you are</h3><div class="odo" id="s"></div><div class="fill" aria-hidden="true"><div id="fill"></div></div><p class="note" id="deepest"></p></div>
 <div class="cell"><h3>Times you left this tab</h3><div class="odo" id="l"></div><p class="note" id="away">You have not looked away yet.</p></div>
 <div class="cell wide"><h3>What held your attention, line by line</h3><div class="bars" id="bars" aria-hidden="true"></div><p id="linger"></p></div>
 </div>
@@ -124,6 +156,16 @@ button:disabled{opacity:.7;cursor:default}
 <h2>Taking your name off does not hide you.</h2>
 <p class="sub">This page never asked for your name. A company can delete yours from its records, call the rest anonymous, and still learn a lot about you from what is left.</p>
 <div id="anon"></div>
+</section>
+<section>
+<h2>This has already happened to people.</h2>
+<p class="sub">These are cases the US Federal Trade Commission brought against companies that collected or sold people's data.</p>
+<div id="cases"></div>
+</section>
+<section>
+<h2>A company can promise to protect your data and still sell it.</h2>
+<p class="sub">According to the regulators, each of these companies said one thing about people's data and did another.</p>
+<div id="fines"></div>
 </section>
 <section>
 <h2>Some of this you can stop by law.</h2>
@@ -213,7 +255,6 @@ const S={
   gpc:['W3C, Global Privacy Control','https://www.w3.org/TR/gpc/'],
   dnt:['W3C, Tracking Preference Expression','https://www.w3.org/TR/tracking-dnt/'],
   ref:['W3C, Referrer Policy','https://www.w3.org/TR/referrer-policy/'],
-  eff:['Eckersley 2010, EFF (PDF)','https://coveryourtracks.eff.org/static/browser-uniqueness.pdf'],
   orbitz:['Wall Street Journal, 2012 (paywalled)','https://www.wsj.com/articles/SB10001424052702304458604577488822667325882'],
   staples:['Wall Street Journal, 2012 (paywalled)','https://www.wsj.com/articles/SB10001424127887323777204578189391813881534'],
   uber:['NPR interview transcript, 2016','https://www.npr.org/transcripts/478266839'],
@@ -226,6 +267,16 @@ const S={
   rocher:['Rocher et al., Nature Communications 2019','https://www.nature.com/articles/s41467-019-10933-3'],
   crowd:['de Montjoye et al., Scientific Reports 2013','https://www.nature.com/articles/srep01376'],
   netflix:['Narayanan and Shmatikov, 2006','https://arxiv.org/abs/cs/0610105'],
+  gm:['FTC on GM and OnStar, 2025','https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-takes-action-against-general-motors-sharing-drivers-precise-location-driving-behavior-data'],
+  gm2:['the final order, 2026','https://www.ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers'],
+  gravy:['FTC on Gravy Analytics, 2024','https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-gravy-analytics-venntel-unlawfully-selling-location-data-tracking-consumers'],
+  ca:['FTC on Cambridge Analytica, 2019','https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-sues-cambridge-analytica-settles-former-ceo-app-developer'],
+  fb:['FTC on Facebook, 2019','https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook'],
+  goog:['Connecticut Attorney General on Google, 2022','https://portal.ct.gov/AG/Press-Releases/2022-Press-Releases/Attorney-General-Tong-Announces-Historic-Google-Settlement-Over-Location-Tracking-Practices'],
+  avast:['FTC on Avast, 2024','https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it'],
+  better:['FTC on BetterHelp, 2023','https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook'],
+  tiktok:['Irish Data Protection Commission on TikTok, 2025','https://www.dataprotection.ie/en/news-media/latest-news/irish-data-protection-commission-fines-tiktok-eu530-million-and-orders-corrective-measures-following'],
+  irish:['Irish Data Protection Commission, list of fines','https://www.dataprotection.ie/en/dpc-guidance/decisions/fines'],
   gdpr:['GDPR, articles 12, 15, 17, 21 and 77','https://eur-lex.europa.eu/eli/reg/2016/679/oj'],
   edpb:['the list of national authorities','https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'],
   ukgdpr:['UK GDPR, article 17','https://www.legislation.gov.uk/eur/2016/679/article/17'],
@@ -244,6 +295,8 @@ const S={
   gpcget:['Global Privacy Control, where to get it','https://globalprivacycontrol.org']
 };
 const FONTS={'JetBrains Mono':'https://www.jetbrains.com/lp/mono/','Fira Code':'https://github.com/tonsky/FiraCode','Cascadia Code':'https://github.com/microsoft/cascadia-code','Source Code Pro':'https://github.com/adobe-fonts/source-code-pro','Hack':'https://github.com/source-foundry/Hack'};
+// Fonts that come with a system, with Office, with Adobe apps, or that people add themselves. Which ones are here differs from one device to the next.
+const COMMON=['Helvetica Neue','Avenir Next','Futura','Optima','Gill Sans','Didot','Baskerville','American Typewriter','Chalkboard SE','Papyrus','Zapfino','Geeza Pro','PingFang SC','Hiragino Sans','Menlo','Monaco','Segoe UI','Calibri','Cambria','Consolas','Candara','Constantia','Bahnschrift','Ink Free','Comic Sans MS','Impact','Microsoft YaHei','Yu Gothic','Aptos','Franklin Gothic Book','Century Gothic','Garamond','Ubuntu','Cantarell','DejaVu Sans','Liberation Sans','Noto Sans','Roboto','Open Sans','Lato','Montserrat','Poppins','Inter','Myriad Pro','Minion Pro','Adobe Garamond Pro'];
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.6});
 
 function gpuName(){
@@ -261,11 +314,43 @@ async function blocker(){
   b.style.cssText='position:absolute;left:-999px;height:12px;width:12px';document.body.append(b);
   await new Promise(r=>setTimeout(r,250));const hit=b.offsetHeight===0;b.remove();return hit;
 }
-async function print(parts){
+const sha=async(s,n)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].slice(0,n).map(b=>b.toString(16).padStart(2,'0')).join('');
+function drawing(){
   const c=document.createElement('canvas');c.width=240;c.height=40;const x=c.getContext('2d');
   x.font='18px Arial';x.fillStyle='#c21';x.fillText('we just met \u{1F441}',4,26);
-  const b=new TextEncoder().encode(parts.join('|')+c.toDataURL());
-  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,5).map(n=>n.toString(16).padStart(2,'0')).join('');
+  return c.toDataURL();
+}
+// Reads every trait again from the browser. Nothing here comes from storage. Each trait is [name, what we show, what goes in the code].
+async function fingerprint(){
+  const langs=(nav.languages||[nav.language]).join(', '),tz=Intl.DateTimeFormat().resolvedOptions().timeZone,gpu=gpuName();
+  const side=[screen.width,screen.height].sort((a,b)=>a-b),fonts=[...Object.keys(FONTS),...COMMON],got=fonts.filter(hasFont),pic=await sha(drawing(),3);
+  const app=(ua.match(/(Edg|OPR|Firefox|FxiOS|CriOS|Chrome)\/(\d+)/)||ua.match(/(Version)\/([\d.]+).*Safari/)||[]).slice(1);
+  const name={Edg:'Edge',OPR:'Opera',FxiOS:'Firefox',CriOS:'Chrome',Version:'Safari'}[app[0]]||app[0]||'Unknown';
+  const traits=[
+    ['Browser',[name,app[1]].filter(Boolean).join(' '),ua],
+    ['Screen',`${side[1]} by ${side[0]}, at ${+devicePixelRatio.toFixed(2)}x`,side+'@'+devicePixelRatio],
+    ['Graphics chip',gpu||'Hidden by your browser',gpu],
+    ['Processor cores',String(nav.hardwareConcurrency||'Hidden by your browser'),String(nav.hardwareConcurrency)],
+    ['Languages',langs,langs],
+    ['Time zone',tz.replace(/_/g,' '),tz],
+    ['Fonts',got.length>4?`${got.length} of the ${fonts.length} we tested for, including ${list(got.slice(0,3))}`:list(got),got.join()],
+    ['How it draws a picture',`Pattern ${pic}`,pic]
+  ];
+  return {traits,code:await sha(traits.map(x=>x[2]).join('|'),5)};
+}
+async function showPrint(){
+  const {traits,code}=await fingerprint();
+  for(const [k,v,raw] of traits){
+    if(!v)continue;
+    const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b'),c=document.createElement('code');
+    a.textContent=k;b.textContent=v;c.textContent=await sha(raw,2);li.append(a,b,c);$('traits').append(li);
+  }
+  $('code').textContent=code;$('fp').hidden=false;
+  $('again').onclick=async()=>{
+    store.del('wjm');const now=(await fingerprint()).code;
+    $('same').textContent=now===code?`The visit counter is gone, and you are still ${now}.`:`This time you came out as ${now}. Your browser changes its answers to protect you from this.`;
+    $('code').textContent=now;
+  };
 }
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 
@@ -316,7 +401,7 @@ async function run(){
     const off=z=>now.toLocaleString('en',{timeZone:z});let diff=false;try{diff=off(ip.timezone.id)!==off(tz)}catch{}
     if(diff)fact(`Your clock is set to [[${tz.replace(/_/g,' ')}]], so you're [[travelling or hiding behind a VPN]].`,`Your clock says [[${tz}]] and your IP address says [[${ip.timezone.id}]]. An address can belong to **a VPN**, which would put it far from you.`,'Guessed from a mismatch.',S.intl,S.mm);
   }
-  fact(hr<5?`It's [[${time}]] and you're [[still awake]].`:hr<9?`It's [[${time}]] on a ${day} and you're [[already on your ${phone?'phone':'computer'}]].`:(hr<17&&now.getDay()%6)?`It's [[${time}]] on a ${day}. You're [[supposed to be doing something else]].`:`It's [[${time}]] on a ${day} and [[this is what you're doing]].`,`Any page can read your clock and your time zone, which is [[${tz}]]. **There is no permission prompt.**`,'Read from your clock.',S.intl);
+  fact(hr<5?`It's [[${time}]] and you're [[still awake]].`:hr<9?`It's [[${time}]] on a ${day} and you're [[already on your ${phone?'phone':'computer'}]].`:(hr<17&&now.getDay()%6)?`It's [[${time}]] on a ${day}. You're [[supposed to be doing something else]].`:`It's [[${time}]] on a ${day} [[where you are]].`,`Any page can read your clock and your time zone, which is [[${tz}]]. **There is no permission prompt.**`,'Read from your clock.',S.intl);
 
   // device
   let model=hi?.model||'';
@@ -346,8 +431,7 @@ async function run(){
   if(ads)fact(`You run an [[ad blocker]].`,'This page added an empty box **named like an ad**, and [[something hid it]]. Ad blockers work from public lists of names like that one.','Tested just now.',S.easy);
   if(nav.globalPrivacyControl||nav.doNotTrack==='1')fact(`You asked sites [[not to track you]].`,'Your browser sends that request to every site. An earlier version, Do Not Track, **stalled because too few adopted it**.','',S.gpc,S.dnt);
   if(document.referrer){try{const h=new URL(document.referrer).hostname;if(h!==location.hostname)fact(`You came here from [[${h}]].`,'When you follow a link, your browser can tell the next site **where you came from**.','',S.ref)}catch{}}
-  try{const id=await print([ua,dims,devicePixelRatio,gpu,nav.languages,tz,nav.hardwareConcurrency,code,office]);
-    fact(`We can call you [[${id}]].`,'This code is computed from your screen, fonts, language, time zone and graphics. It is called **a fingerprint**, and **clearing your cookies does not change it**. In a 2010 test by the EFF, **83.6% of browsers were unique**.','Computed from everything above.',S.fp,S.eff)}catch{}
+  try{await showPrint()}catch{}
 
   // guesses
   const L=$('likes'),will=(t,h,...src)=>row(L,t,h,'A prediction.',src);
@@ -368,6 +452,18 @@ async function run(){
   anon('Your [[ZIP code, birthday and gender]] are probably enough to pick you out.','A 2000 study of US census data estimated that **87% of Americans** had a combination nobody else shared. The author bought a voter list for $20 that had **names next to the same three details**, so medical records with the names removed could be matched back to people. A 2019 model put it at **99.98% of Americans** with 15 details.',S.sweeney,S.rocher);
   anon('So are [[four places you have been]], if someone knows when you were there.','Researchers studied 15 months of phone location records from **1.5 million people**. Four points, each a rough area and an hour, were enough to single out **95% of them**.',S.crowd);
   anon('The films you rate can give away [[your politics]].','Netflix released the ratings of **500,000 subscribers with the names removed**. Two researchers compared them with public reviews on IMDb, **picked out the records of known users**, and could see what looked like their political views.',S.netflix);
+}
+// people it happened to, then companies that said one thing and did another
+{const put=(id,k)=>(t,h,...src)=>row($(id),t,h,k,src),was=put('cases','From a government case.'),fine=put('fines','From a regulator.');
+  was('Insurers set prices using [[how hard people brake]].',"The FTC said General Motors recorded hard braking, speeding and late-night driving in its cars and **sold it to consumer reporting agencies**. Insurers used those reports to **set rates and turn people down**. Some drivers did not know they had been signed up. GM settled, and is banned from sharing this with those agencies for five years.",S.gm,S.gm2);
+  was('People were put on a list for [[going to a place of worship]].','Gravy Analytics said it processed **17 billion signals a day from about a billion phones**. According to the FTC, it drew lines around places on a map and sold lists of who had been at religious events, and at events about medical conditions. It settled, and has to delete its old location data.',S.gravy);
+  was('[[Your friend]] took a personality quiz, and it collected your data too.','About **250,000 to 270,000 Americans** took a quiz on Facebook in 2014. The FTC said it also collected the profiles of **50 to 65 million of their friends**, who had not taken it. Cambridge Analytica scored their personalities and matched the scores to US voter records.',S.ca);
+  fine('Facebook said you control who sees your data. It paid [[$5 billion]].','The FTC charged Facebook with **deceiving people about their privacy settings**, seven years after it had agreed to an order to stop. When it was announced in 2019, it was the largest privacy penalty any company had been given. Facebook made $55.8 billion the year before.',S.fb);
+  fine('Google let you turn Location History off. It paid [[$391.5 million]].','Forty states found that a second setting, Web & App Activity, **also saved your location** and was on by default. Connecticut said Google kept collecting it **even after people told it not to**.',S.goog);
+  fine('BetterHelp said your therapy answers were private. It paid [[$7.8 million]].','People told it whether they had been depressed or suicidal. The FTC said it gave email addresses and **answers from its health questionnaire** to Facebook, Snapchat, Criteo and Pinterest **for advertising**.',S.better);
+  fine('Avast sold software to stop tracking. It paid [[$16.5 million]].','The FTC said its antivirus and browser extensions **recorded what people browsed**, and that Avast sold it to **more than 100 companies** in a form that could be traced back to them.',S.avast);
+  fine('TikTok said it kept no European data in China. It was fined [[€530 million]].','It told the Irish regulator this throughout the investigation, then said in April 2025 that **some had been stored there after all**. The fine was for sending data to China without proving it was protected, and for not being open about it. TikTok is appealing.',S.tiktok,S.irish);
+  fine('Ireland has fined companies over €4.4 billion. It has collected [[about €20 million]].','Many big tech companies answer to Ireland for the whole EU. A fine there **cannot be collected while it is being appealed**, and most of the largest ones are. These totals were last updated in November 2026.',S.irish);
 }
 // what the law lets you ask for. Each place is [name, codes it matches, headline, explanation, sources].
 const EEA='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO'.split(' ');
@@ -430,6 +526,13 @@ function draw(){
   requestAnimationFrame(draw);
 }
 for(let i=0;i<30;i++)$('ticks').append(document.createElement('span'));
+// Where you are now goes up and down. The furthest point only goes up.
+function scrolled(){
+  const max=document.documentElement.scrollHeight-innerHeight,at=max>0?Math.min(1,Math.max(0,scrollY/max)):0;deep=Math.max(deep,at);
+  odo($('s'),String(Math.round(at*100)),'%');$('fill').style.transform=`scaleX(${at})`;
+  $('deepest').textContent=`The furthest you got is ${Math.round(deep*100)}%.`;
+}
+addEventListener('scroll',scrolled,{passive:true});
 function count(){
   if(document.hidden)return;
   const now=Date.now(),dt=Math.min(1,(now-tick)/1000);tick=now;here+=dt;
@@ -438,8 +541,7 @@ function count(){
   [...$('ticks').children].forEach((e,i)=>e.classList.toggle('on',i<(sec%60)/2));
   const ft=px/96/12;odo($('m'),ft<100?ft.toFixed(1):Math.round(ft).toLocaleString('en'),'feet');
   odo($('l'),String(left));if(left)$('away').textContent=(g=>`You were gone for ${g} second${g===1?'':'s'} in total.`)(Math.max(1,Math.round(gone/1000)));
-  const max=document.documentElement.scrollHeight-innerHeight;deep=Math.min(1,Math.max(deep,max>0?scrollY/max:0));
-  odo($('s'),String(Math.round(deep*100)),'%');$('fill').style.transform=`scaleX(${deep})`;
+  scrolled();
   const rows=[...document.querySelectorAll('details[data-t]')];let best=null,bd=1e9;
   rows.forEach(d=>{const r=d.getBoundingClientRect(),q=Math.abs((r.top+r.bottom)/2-innerHeight/2);if(q<bd&&r.bottom>0&&r.top<innerHeight){bd=q;best=d}});
   if(best)dwell.set(best,(dwell.get(best)||0)+dt);
