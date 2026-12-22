@@ -38,6 +38,14 @@ summary u{color:var(--key);text-underline-offset:4px;white-space:nowrap}
 .src a{color:var(--key);text-underline-offset:4px}
 .v{background-image:linear-gradient(var(--bar),var(--bar));background-repeat:no-repeat;background-position:right center;background-size:100% 100%;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;transition:background-size .7s cubic-bezier(.7,0,.2,1) .35s,color .01s linear .4s}
 .seen .v{background-size:0 100%;color:var(--hot)}
+.more,.more details{border:0}
+.more{margin-top:28px}
+.more summary{display:list-item;list-style:disclosure-closed inside;cursor:pointer;padding:10px 0;font-size:20px;font-weight:500;letter-spacing:0;line-height:1.4}
+.more[open]>summary,.more details[open]>summary{list-style-type:disclosure-open}
+#places{padding-left:24px}
+#places summary{font-size:19px;padding:6px 0}
+#places p{margin:0 0 12px;padding-left:24px;font-size:19px;color:var(--dim);max-width:36em}
+#places b{font-weight:600;color:var(--ink)}
 .live{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:8px}
 .cell{padding:20px;min-width:0;border-top:1px solid var(--line)}
 .cell+.cell{border-left:1px solid var(--line)}
@@ -111,6 +119,17 @@ button:disabled{opacity:.7;cursor:default}
 <div class="cell"><h3>Times you left this tab</h3><div class="odo" id="l"></div><p class="note" id="away">You have not looked away yet.</p></div>
 <div class="cell wide"><h3>What held your attention, line by line</h3><div class="bars" id="bars" aria-hidden="true"></div><p id="linger"></p></div>
 </div>
+</section>
+<section>
+<h2>Taking your name off does not hide you.</h2>
+<p class="sub">This page never asked for your name. A company can delete yours from its records, call the rest anonymous, and still learn a lot about you from what is left.</p>
+<div id="anon"></div>
+</section>
+<section>
+<h2>Some of this you can stop by law.</h2>
+<p class="sub" id="where">What you can ask for depends on where you live.</p>
+<div id="rights"></div>
+<details class="more" id="more"><summary id="moretitle">If you live somewhere else</summary><div id="places"></div></details>
 </section>
 <section>
 <h2>Use these free tools to protect yourself.</h2>
@@ -202,7 +221,27 @@ const S={
   ebay:['Blake, Nosko and Tadelis, NBER','https://www.nber.org/papers/w20171'],
   steam:['Ars Technica data analysis, 2014','https://arstechnica.com/gaming/2014/04/introducing-steam-gauge-ars-reveals-steams-most-popular-games/'],
   sleep:['Venkatraman et al., J. Neuroscience 2011','https://pubmed.ncbi.nlm.nih.gov/21389226/'],
-  census:['Englehardt and Narayanan, Princeton 2016 (PDF)','https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf']
+  census:['Englehardt and Narayanan, Princeton 2016 (PDF)','https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf'],
+  sweeney:['Sweeney, Carnegie Mellon 2000 (PDF)','https://dataprivacylab.org/projects/identifiability/paper1.pdf'],
+  rocher:['Rocher et al., Nature Communications 2019','https://www.nature.com/articles/s41467-019-10933-3'],
+  crowd:['de Montjoye et al., Scientific Reports 2013','https://www.nature.com/articles/srep01376'],
+  netflix:['Narayanan and Shmatikov, 2006','https://arxiv.org/abs/cs/0610105'],
+  gdpr:['GDPR, articles 12, 15, 17, 21 and 77','https://eur-lex.europa.eu/eli/reg/2016/679/oj'],
+  edpb:['the list of national authorities','https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'],
+  ukgdpr:['UK GDPR, article 17','https://www.legislation.gov.uk/eur/2016/679/article/17'],
+  drop:['State of California, DROP','https://privacy.ca.gov/drop/'],
+  ccpa:['California Attorney General, CCPA','https://oag.ca.gov/privacy/ccpa'],
+  ct:['Connecticut Attorney General, CTDPA','https://portal.ct.gov/ag/sections/privacy/the-connecticut-data-privacy-act'],
+  co:['Colorado Attorney General, CPA','https://coag.gov/resources/colorado-privacy-act/'],
+  or:['Oregon Department of Justice, OCPA','https://www.doj.state.or.us/consumer-protection/id-theft-data-breaches/privacy/'],
+  tx:['Texas Attorney General, TDPSA','https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act'],
+  va:['Code of Virginia, chapter 53','https://law.lis.virginia.gov/vacodefull/title59.1/chapter53/'],
+  uk21:['article 21','https://www.legislation.gov.uk/eur/2016/679/article/21'],
+  br:['Brazil, LGPD (in Portuguese)','https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'],
+  ca9:['Privacy Commissioner of Canada','https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_access/'],
+  ch:['Swiss data protection commissioner','https://www.edoeb.admin.ch/en/right-to-information'],
+  au:['Australian Information Commissioner','https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/access-your-personal-information'],
+  gpcget:['Global Privacy Control, where to get it','https://globalprivacycontrol.org']
 };
 const FONTS={'JetBrains Mono':'https://www.jetbrains.com/lp/mono/','Fira Code':'https://github.com/tonsky/FiraCode','Cascadia Code':'https://github.com/microsoft/cascadia-code','Source Code Pro':'https://github.com/adobe-fonts/source-code-pro','Hack':'https://github.com/source-foundry/Hack'};
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.6});
@@ -254,6 +293,7 @@ async function run(){
   const time=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),day=now.toLocaleDateString('en',{weekday:'long'});
   const net=ip?.success?(ip.connection?.org||ip.connection?.isp||''):'';
   const vpn=!!ip?.success&&onVpn(ip.connection),place=ip?.success&&!vpn&&ip.city;
+  rights(ip,vpn);
   const campus=!vpn&&/universit|college|\bschool\b|institute of tech|\bacademy\b/i.test(net);
   const {iphone,ipad,mac,android,win}=kind(ua,nav.maxTouchPoints,Math.min(screen.width,screen.height));
   const phone=iphone||android,apple=mac||iphone||ipad,gpu=gpuName();
@@ -323,6 +363,42 @@ async function run(){
 
 }
 
+// names removed, still you
+{const anon=(t,h,...src)=>row($('anon'),t,h,'From a study.',src);
+  anon('Your [[ZIP code, birthday and gender]] are probably enough to pick you out.','A 2000 study of US census data estimated that **87% of Americans** had a combination nobody else shared. The author bought a voter list for $20 that had **names next to the same three details**, so medical records with the names removed could be matched back to people. A 2019 model put it at **99.98% of Americans** with 15 details.',S.sweeney,S.rocher);
+  anon('So are [[four places you have been]], if someone knows when you were there.','Researchers studied 15 months of phone location records from **1.5 million people**. Four points, each a rough area and an hour, were enough to single out **95% of them**.',S.crowd);
+  anon('The films you rate can give away [[your politics]].','Netflix released the ratings of **500,000 subscribers with the names removed**. Two researchers compared them with public reviews on IMDb, **picked out the records of known users**, and could see what looked like their political views.',S.netflix);
+}
+// what the law lets you ask for. Each place is [name, codes it matches, headline, explanation, sources].
+const EEA='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO'.split(' ');
+const PLACES=[
+  ['the EU',EEA,'You can make a company [[delete what it has on you]].','This is **the right to be forgotten**, article 17 of the GDPR. You can also ask for a copy of your data, or tell a company to stop using it for marketing. It has **one month to answer**, or three if the request is complicated. It can refuse in some cases, for example when **the law makes it keep the data**. If it ignores you, complain to your country\'s data protection authority. Iceland, Liechtenstein and Norway follow the same law.',S.gdpr,S.edpb],
+  ['the UK',['GB'],'You can make a company [[delete what it has on you]].','The UK kept **the right to be forgotten** after Brexit. Asking is free, and a company can refuse in some cases, for example when **the law makes it keep the data**. If you tell it to stop using your data for direct marketing, **it has to stop**.',S.ukgdpr,S.uk21],
+  ['Switzerland',['CH'],'You can ask a company [[what it has on you]].','The answer is usually free and due **within 30 days**. You can also have the data **corrected or destroyed**. The commissioner\'s site has letter templates you can copy.',S.ch],
+  ['Brazil',['BR'],'You can ask a company [[what it has on you]].','It has **15 days** to send a full answer, and asking is free. You can also **take back your consent** and have the data that relied on it deleted, with some exceptions.',S.br],
+  ['Canada',['CA'],'You can ask a company [[what it has on you]] and who it told.','It has **30 days** to answer, or 60 in some cases, and it should cost you little or nothing. This is the federal law, and some provinces have their own.',S.ca9],
+  ['Australia',['AU'],'You can ask a company [[what it has on you]].','It should answer in a reasonable time, which the regulator takes to be **about 30 days**. You can also have mistakes corrected. Companies can refuse in some cases.',S.au],
+  ['California',['US-CA'],'One form reaches [[over 600 data brokers]].','The state runs a free site called DROP. You ask once, and registered data brokers have had to **start processing those requests since August 2026**. You have to be **a California resident**. A separate law lets you ask larger businesses directly, and they get 45 days to answer.',S.drop,S.ccpa],
+  ['Colorado',['US-CO'],'You can make a company [[delete what it has on you]].','You can also get a copy and **opt out of targeted ads and of having it sold**. The company gets **45 days**, sometimes 90.',S.co],
+  ['Connecticut',['US-CT'],'You can ask a company [[who it sold your data to]].','You can also get a copy, have it corrected or deleted, and **opt out of targeted ads and of having it sold**. The company gets **45 days**, sometimes 90. Small companies and some others are exempt, and only the Attorney General can take one to court over it.',S.ct],
+  ['Oregon',['US-OR'],'You can make a company [[delete what it has on you]].','You can also get a copy and **opt out of targeted ads and of having it sold**. The law only covers companies and nonprofits above a certain size.',S.or],
+  ['Texas',['US-TX'],'You can make a company [[delete what it has on you]].','You can also get a copy and **opt out of targeted ads and of having it sold**. The company gets **45 days**, sometimes 90.',S.tx],
+  ['Virginia',['US-VA'],'You can make a company [[delete what it has on you]].','You can also get a copy and **opt out of targeted ads and of having it sold**. The company gets **45 days**, sometimes 90, and you can appeal if it says no.',S.va]
+];
+function rights(ip,vpn){
+  const code=!ip?.success||vpn?'':ip.country_code==='US'?'US-'+ip.region_code:ip.country_code;
+  const here=PLACES.find(p=>p[1].includes(code)),at=code&&(code.startsWith('US-')?ip.region:ip.country_code==='GB'?'the UK':ip.country);
+  $('where').textContent=here?`It looks like you're in ${at}. If you live there, you can do this.`
+    :vpn?"What you can ask for depends on where you live, and your VPN hides that. Pick your place from the list."
+    :at?`It looks like you're in ${at}, and we have not checked the law there. Look for your privacy regulator, or pick another place from the list.`
+    :'What you can ask for depends on where you live. Pick your place from the list.';
+  if(here)row($('rights'),here[2],here[3],`The law in ${here[0]}.`,here.slice(4));
+  row($('rights'),'Your browser can say [[do not sell my data]] for you.','The setting is called **Global Privacy Control**. Brave and Privacy Badger, both below, can send it. Companies covered by the privacy laws in California, Colorado, Connecticut and Oregon **have to treat it as a real request**.','Works from anywhere.',[S.gpcget,S.ccpa,S.co,S.ct,S.or]);
+  if(!here){$('moretitle').textContent='Where do you live?';$('more').open=true}
+  for(const p of PLACES){if(p===here)continue;
+    const d=document.createElement('details'),m=document.createElement('summary'),t=document.createElement('p'),q=document.createElement('p');
+    m.textContent=p[0][0].toUpperCase()+p[0].slice(1);d.name='place';rich(t,p[2].replace(/\[\[|\]\]/g,'')+' '+p[3]);sources(q,p.slice(4));d.append(m,t,q);$('places').append(d)}
+}
 // live counters
 function odo(el,str,unit){
   const key=str.replace(/\d/g,'0')+(unit||'');
@@ -364,7 +440,7 @@ function count(){
   odo($('l'),String(left));if(left)$('away').textContent=(g=>`You were gone for ${g} second${g===1?'':'s'} in total.`)(Math.max(1,Math.round(gone/1000)));
   const max=document.documentElement.scrollHeight-innerHeight;deep=Math.min(1,Math.max(deep,max>0?scrollY/max:0));
   odo($('s'),String(Math.round(deep*100)),'%');$('fill').style.transform=`scaleX(${deep})`;
-  const rows=[...document.querySelectorAll('details')];let best=null,bd=1e9;
+  const rows=[...document.querySelectorAll('details[data-t]')];let best=null,bd=1e9;
   rows.forEach(d=>{const r=d.getBoundingClientRect(),q=Math.abs((r.top+r.bottom)/2-innerHeight/2);if(q<bd&&r.bottom>0&&r.top<innerHeight){bd=q;best=d}});
   if(best)dwell.set(best,(dwell.get(best)||0)+dt);
   const B=$('bars');while(B.children.length<rows.length)B.append(document.createElement('span'));

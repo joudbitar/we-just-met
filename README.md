@@ -15,6 +15,7 @@ You open it and it reads back your city, your network, your laptop, your battery
 - If the network belongs to a VPN or a hosting company, it tells you it noticed, and points out that your clock still gives away your time zone.
 - Each line has a "Show how" that explains where the fact came from and links to the source.
 - The predictions come from simple rules. An unplugged battery brings up what Uber learned about low batteries and surge pricing.
+- It shows what the privacy law lets you ask for where you seem to live, with 12 places covered so far.
 - At the bottom it draws the path your pointer took and shows which line you spent longest near.
 - If you come back, it says so.
 
@@ -30,7 +31,7 @@ Then open http://localhost:8000. Opening the file directly mostly works, but bro
 
 ## How it's built
 
-It's one HTML file with the CSS and JavaScript inside, about 40 KB, with no dependencies. I built it with Claude Code.
+It's one HTML file with the CSS and JavaScript inside, about 60 KB, with no dependencies. I built it with Claude Code.
 
 - The location lookup is the only request the page makes. It goes to [ipwho.is](https://ipwho.is), because a static page can't see its own visitor's IP address.
 - Installed apps are guessed from fonts. The page draws a word in Calibri, measures the width, and compares it to the fallback font.
