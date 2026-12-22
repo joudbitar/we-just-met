@@ -72,6 +72,8 @@ summary u{color:var(--key);text-underline-offset:4px;white-space:nowrap}
 @media (max-width:640px){.live{grid-template-columns:1fr}.cell+.cell{border-left:0}}
 .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:56px}
 .star{display:inline-flex;align-items:center;gap:10px;padding:11px 22px 11px 17px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;font-size:19px;font-weight:500;text-decoration:none;transition:border-color .2s}
+main{position:relative}
+.star.top{position:absolute;top:24px;right:24px}
 .star svg{color:#f5b81c;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .star:hover{border-color:#f5b81c}
 .star:hover svg{transform:rotate(72deg) scale(1.15)}
@@ -88,6 +90,7 @@ button:disabled{opacity:.7;cursor:default}
 </head>
 <body>
 <main>
+<a class="star top" href="https://github.com/joudbitar/we-just-met" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>Star it on GitHub</a>
 <header>
 <h1>We just met.</h1>
 <p>Websites know a lot more about you than you think. Scroll down to learn more.</p>
