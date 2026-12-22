@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>We just met</title>
+<meta name="description" content="Websites know a lot more about you than you think. Open this page to see what yours gives away.">
+<link rel="canonical" href="https://www.joudbitar.com/wejustmet">
+<meta property="og:title" content="We just met">
+<meta property="og:description" content="Websites know a lot more about you than you think.">
+<meta property="og:url" content="https://www.joudbitar.com/wejustmet">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23121517'/><rect x='14' y='40' width='72' height='20' fill='%23ff7a66'/></svg>">
+<style>
+:root{--bg:#eceff1;--ink:#111416;--dim:#293137;--key:#0a5a9c;--panel:#dfe5e8;--line:#c3cbd0;--bar:#111416;--hot:#c2210f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121517;--ink:#e8ecee;--dim:#dbe2e5;--key:#86c9ff;--panel:#1c2125;--line:#343c41;--bar:#e8ecee;--hot:#ff7a66}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 24px 96px}
+header{min-height:72vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(44px,9vw,92px);line-height:1;letter-spacing:-.035em;margin:0 0 24px;font-weight:700}
+header p{font-size:24px;max-width:34em;margin:0;color:var(--dim)}
+h2{font-size:clamp(28px,4.5vw,42px);line-height:1.12;letter-spacing:-.02em;margin:112px 0 12px}
+.sub{font-size:21px;color:var(--dim);margin:0 0 28px;max-width:36em}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:clamp(23px,3.7vw,34px);line-height:1.3;letter-spacing:-.015em;font-weight:500;overflow-wrap:anywhere}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+summary small{display:block;margin-top:12px;font-size:18px;letter-spacing:0;line-height:1.4;font-weight:400;color:var(--dim)}
+summary u{color:var(--key);text-underline-offset:4px;white-space:nowrap}
+.body{overflow:hidden}
+.how{background:var(--panel);padding:24px;margin:0 0 28px}
+.how p{margin:0;font-size:21px;line-height:1.55;color:var(--ink);max-width:36em}
+.how b{font-weight:600;color:var(--key)}
+.how b.me{color:var(--hot)}
+.src{margin-top:16px!important;font-size:18px!important}
+.src a{color:var(--key);text-underline-offset:4px}
+.v{background-image:linear-gradient(var(--bar),var(--bar));background-repeat:no-repeat;background-position:right center;background-size:100% 100%;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;transition:background-size .7s cubic-bezier(.7,0,.2,1) .35s,color .01s linear .4s}
+.seen .v{background-size:0 100%;color:var(--hot)}
+.live{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:8px}
+.cell{padding:20px;min-width:0;border-top:1px solid var(--line)}
+.cell+.cell{border-left:1px solid var(--line)}
+.wide{grid-column:1/-1;border-left:0!important}
+.live .wide:first-child{border-top:0}
+.cell h3{margin:0;font-size:18px;font-weight:400;color:var(--dim)}
+.note{margin:10px 0 0;font-size:18px;color:var(--dim)}
+.odo{display:flex;font-size:clamp(36px,7vw,60px);font-weight:700;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.odo i{font-style:normal;display:block;height:1.1em;overflow:hidden}
+.odo b{display:block;font-weight:inherit;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.odo b span{display:block;height:1.1em}
+.odo b span::before{content:attr(data-n)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.odo em{font-style:normal;font-size:.4em;font-weight:500;letter-spacing:0;align-self:flex-end;margin:0 0 .5em .35em;color:var(--dim)}
+.trail{position:relative;padding:0}
+.trail canvas{display:block;width:100%;height:clamp(260px,48vw,400px)}
+.trail .over{position:absolute;left:20px;top:20px;pointer-events:none}
+.trail .note{position:absolute;left:20px;right:20px;bottom:16px;margin:0;pointer-events:none}
+.ticks{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;margin-top:14px}
+.ticks span{height:14px;background:var(--line)}
+.ticks .on{background:var(--hot)}
+.fill{height:14px;background:var(--line);margin-top:14px;overflow:hidden}
+.fill div{height:100%;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:20px}
+.bars span{flex:1;height:100%;background:var(--key);transform:scaleY(.02);transform-origin:bottom;transition:transform .5s}
+.bars .top{background:var(--hot)}
+#linger{margin:16px 0 0;font-size:22px;line-height:1.4}
+.tools{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.tools a{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--dim);font-size:20px}
+.tools strong{display:block;font-size:26px;letter-spacing:-.015em;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.tools a:hover strong{color:var(--hot)}
+@media (max-width:640px){.live{grid-template-columns:1fr}.cell+.cell{border-left:0}}
+.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:56px}
+.star{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:600;text-decoration:none}
+.star:hover{background:var(--hot)}
+.face{display:inline-flex;align-items:center;gap:16px;font-size:22px;color:var(--ink);text-decoration:none}
+.face img{border-radius:50%;object-fit:cover}
+.face span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.face:hover{color:var(--hot)}
+footer{margin-top:112px;font-size:20px;color:var(--dim);max-width:42em}
+a{color:var(--key)}
+button{font:inherit;color:var(--key);background:none;border:1.5px solid var(--key);padding:4px 12px;cursor:pointer}
+button:disabled{opacity:.7;cursor:default}
+@media (prefers-reduced-motion:reduce){.v,.odo b,.bars span,.fill div{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>We just met.</h1>
+<p>Websites know a lot more about you than you think. Scroll down to learn more.</p>
+</header>
+<section id="facts" aria-label="What your browser gave away"></section>
+<section id="likes-wrap" hidden>
+<h2>This will be used against you.</h2>
+<p class="sub">The FTC found that details like your location, and even how you move your mouse, can be used to set <a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-surveillance-pricing-study-indicates-wide-range-personal-data-used-set-individualized-consumer?lv=true" target="_blank" rel="noopener">the price you are shown</a>. Below is what we predict for you. Some of it will be wrong, but be careful the next time a price or an ad feels like it was meant for you.</p>
+<div id="likes"></div>
+</section>
+<section>
+<h2>And while you were reading</h2>
+<p class="sub">A page can record all of this without asking. This one keeps the count on your screen. Sources: <a href="https://www.w3.org/TR/pointerevents/" target="_blank" rel="noopener">W3C, Pointer Events</a>, <a href="https://www.w3.org/TR/page-visibility-2/" target="_blank" rel="noopener">W3C, Page Visibility</a>, <a href="https://drafts.csswg.org/cssom-view/" target="_blank" rel="noopener">W3C, CSSOM View</a>.</p>
+<div class="live">
+<div class="cell wide trail"><canvas id="path" aria-hidden="true"></canvas><div class="over"><h3>Everywhere your pointer went</h3><div class="odo" id="m"></div></div><p class="note" id="pathnote">Move your pointer and it will be drawn here.</p></div>
+<div class="cell"><h3>Time here</h3><div class="odo" id="t"></div><div class="ticks" id="ticks" aria-hidden="true"></div></div>
+<div class="cell"><h3>How far you scrolled</h3><div class="odo" id="s"></div><div class="fill" aria-hidden="true"><div id="fill"></div></div></div>
+<div class="cell"><h3>Times you left this tab</h3><div class="odo" id="l"></div><p class="note" id="away">You have not looked away yet.</p></div>
+<div class="cell wide"><h3>What held your attention, line by line</h3><div class="bars" id="bars" aria-hidden="true"></div><p id="linger"></p></div>
+</div>
+</section>
+<section>
+<h2>Use these free tools to protect yourself.</h2>
+<p class="sub">You do not need all of them. Start with the first one.</p>
+<ul class="tools">
+<li><a href="https://privacybadger.org" target="_blank" rel="noopener"><strong>Privacy Badger</strong>A browser extension that blocks companies following you from site to site.</a></li>
+<li><a href="https://ublockorigin.com" target="_blank" rel="noopener"><strong>uBlock Origin</strong>Blocks ads and the trackers inside them. On Chrome, get the Lite version.</a></li>
+<li><a href="https://brave.com" target="_blank" rel="noopener"><strong>Brave</strong>A browser that blocks trackers by default and makes your fingerprint harder to use.</a></li>
+<li><a href="https://protonvpn.com/free-vpn" target="_blank" rel="noopener"><strong>Proton VPN</strong>Hides your IP address, so sites see the VPN's location and network.</a></li>
+<li><a href="https://coveryourtracks.eff.org" target="_blank" rel="noopener"><strong>Cover Your Tracks</strong>Tests how easily your browser can be recognized.</a></li>
+<li><a href="https://myadcenter.google.com" target="_blank" rel="noopener"><strong>Google My Ad Center</strong>Shows what Google thinks you like, and lets you turn off personalized ads.</a></li>
+</ul>
+</section>
+<footer>
+<p>This page did not read your history or your other cookies, because browsers block that. What you see here is worked out in your browser and is not sent to me. Your location came from ipwho.is, which received your IP address to look it up. A visit counter is saved in this browser. <button id="forget" type="button">Delete the counter</button></p>
+<p>Other sites can go further. In a 2016 scan of the top million websites, trackers owned by Google, Facebook, Twitter and AdNexus each appeared on <a href="https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf" target="_blank" rel="noopener">more than 10% of them</a>, which lets one company join your visits together.</p>
+</footer>
+<div class="end">
+<a class="face" href="https://www.joudbitar.com"><img src="data:image/jpeg;base64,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" alt="Joud Bitar" width="56" height="56"><span>joudbitar.com</span></a>
+<a class="star" href="https://github.com/joudbitar/we-just-met" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8l-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg>Star it on GitHub</a>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), nav=navigator, ua=nav.userAgent;
+const within=(p,ms,d=null)=>Promise.race([Promise.resolve(p).catch(()=>d),new Promise(r=>setTimeout(()=>r(d),ms))]);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+
+// [[value]] is personal and gets covered in headlines, **phrase** is a key point. Everything goes in as text, never as HTML.
+function rich(el,text,cover){
+  text.split(/(\[\[.*?\]\]|\*\*.*?\*\*)/).forEach(p=>{
+    const me=p.startsWith('[['),key=p.startsWith('**');
+    if(!me&&!key)return el.append(p);
+    const e=document.createElement(cover?'span':'b');e.className=cover?'v':me?'me':'';e.textContent=p.slice(2,-2);el.append(e);
+  });
+}
+function sources(el,list){
+  el.append(list.length>1?'Sources: ':'Source: ');
+  list.forEach(([t,u],i)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;el.append(i?', ':'',a)});
+}
+function row(parent,text,how,kind,src){
+  const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+  const d=mk('details'),s=mk('summary'),k=mk('small'),kt=mk('span'),u=mk('u'),body=mk('div','body'),h=mk('div','how'),p=mk('p'),q=mk('p','src');
+  rich(s,text,true);u.textContent='Show how';kt.append(kind+' ',u);k.append(kt);s.append(k);
+  rich(p,how);sources(q,src);h.append(p,q);body.append(h);d.append(s,body);
+  d.dataset.t=text.replace(/\[\[|\]\]/g,'');parent.append(d);seen.observe(d);
+  s.addEventListener('click',e=>{e.preventDefault();toggle(d,body,h,u)});
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),ease='cubic-bezier(.22,1,.36,1)';
+function toggle(d,body,h,u){
+  const open=!d.classList.contains('on'),from=d.open?body.offsetHeight:0;
+  body.getAnimations().forEach(a=>a.cancel());
+  d.classList.toggle('on',open);u.textContent=open?'Hide':'Show how';
+  if(open)d.open=true;
+  if(calm.matches){d.open=open;return}
+  const a=body.animate({height:[from+'px',(open?body.scrollHeight:0)+'px']},{duration:open?520:320,easing:ease,fill:'forwards'});
+  if(open)[...h.children].forEach((c,i)=>c.animate({opacity:[0,1],transform:['translateY(14px)','none']},{duration:520,delay:90+i*90,easing:ease,fill:'backwards'}));
+  a.onfinish=()=>{if(!open)d.open=false;a.cancel()};
+}
+// Every link here is the original: the specification, the dataset, the study or the first report.
+const S={
+  storage:['HTML Standard, web storage','https://html.spec.whatwg.org/multipage/webstorage.html'],
+  cookie:['RFC 6265, cookies','https://www.rfc-editor.org/rfc/rfc6265#section-7.1'],
+  ip:['RFC 791, Internet Protocol','https://www.rfc-editor.org/rfc/rfc791'],
+  look:['the ipwho.is record for your address','https://ipwho.is/'],
+  mm:['MaxMind on location accuracy','https://support.maxmind.com/knowledge-base/articles/maxmind-geolocation-accuracy'],
+  arin:['ARIN Whois','https://www.arin.net/resources/registry/whois/'],
+  intl:['ECMA-402, time zones','https://tc39.es/ecma402/'],
+  screen:['W3C, CSSOM View','https://drafts.csswg.org/cssom-view/'],
+  gpu:['Khronos, WebGL renderer info','https://registry.khronos.org/webgl/extensions/WEBGL_debug_renderer_info/'],
+  air15:['Apple, 15-inch MacBook Air specs','https://support.apple.com/en-us/111346'],
+  bat:['W3C, Battery Status','https://www.w3.org/TR/battery-status/'],
+  webkit:['WebKit tracking prevention','https://webkit.org/tracking-prevention/'],
+  win:['W3C, Window Management','https://www.w3.org/TR/window-management/'],
+  media:['W3C, Media Capture','https://www.w3.org/TR/mediacapture-streams/'],
+  lang:['RFC 9110, HTTP','https://www.rfc-editor.org/rfc/rfc9110#name-accept-language'],
+  kb:['WICG, Keyboard Map','https://wicg.github.io/keyboard-map/'],
+  fp:['W3C, fingerprinting guidance','https://www.w3.org/TR/fingerprinting-guidance/'],
+  calibri:['Microsoft, Calibri','https://learn.microsoft.com/en-us/typography/font-list/calibri'],
+  dark:['W3C, Media Queries 5','https://www.w3.org/TR/mediaqueries-5/'],
+  easy:['EasyList, the filter list','https://easylist.to/easylist/easylist.txt'],
+  gpc:['W3C, Global Privacy Control','https://www.w3.org/TR/gpc/'],
+  dnt:['W3C, Tracking Preference Expression','https://www.w3.org/TR/tracking-dnt/'],
+  ref:['W3C, Referrer Policy','https://www.w3.org/TR/referrer-policy/'],
+  eff:['Eckersley 2010, EFF (PDF)','https://coveryourtracks.eff.org/static/browser-uniqueness.pdf'],
+  orbitz:['Wall Street Journal, 2012 (paywalled)','https://www.wsj.com/articles/SB10001424052702304458604577488822667325882'],
+  staples:['Wall Street Journal, 2012 (paywalled)','https://www.wsj.com/articles/SB10001424127887323777204578189391813881534'],
+  uber:['NPR interview transcript, 2016','https://www.npr.org/transcripts/478266839'],
+  tutor:['ProPublica investigation, 2015','https://www.propublica.org/article/asians-nearly-twice-as-likely-to-get-higher-price-from-princeton-review'],
+  ebay:['Blake, Nosko and Tadelis, NBER','https://www.nber.org/papers/w20171'],
+  steam:['Ars Technica data analysis, 2014','https://arstechnica.com/gaming/2014/04/introducing-steam-gauge-ars-reveals-steams-most-popular-games/'],
+  sleep:['Venkatraman et al., J. Neuroscience 2011','https://pubmed.ncbi.nlm.nih.gov/21389226/'],
+  census:['Englehardt and Narayanan, Princeton 2016 (PDF)','https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf']
+};
+const FONTS={'JetBrains Mono':'https://www.jetbrains.com/lp/mono/','Fira Code':'https://github.com/tonsky/FiraCode','Cascadia Code':'https://github.com/microsoft/cascadia-code','Source Code Pro':'https://github.com/adobe-fonts/source-code-pro','Hack':'https://github.com/source-foundry/Hack'};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.6});
+
+function gpuName(){
+  try{const g=document.createElement('canvas').getContext('webgl');const x=g.getExtension('WEBGL_debug_renderer_info');
+  const r=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER));
+  const m=r.match(/Apple M\d+(?: (?:Pro|Max|Ultra))?|(?:NVIDIA )?GeForce [A-Z]+ ?\d+(?: ?(?:Ti|SUPER))*|Radeon[^,(]*|Adreno[^,]*\d+|Intel[^,]*Graphics[^,(]*/i);
+  return m?m[0].trim():''}catch{return ''}
+}
+function hasFont(f){
+  const c=hasFont.c||(hasFont.c=document.createElement('canvas').getContext('2d')),t='mmMwWLli10O&@';
+  return ['monospace','serif'].every(b=>{c.font='72px '+b;const w=c.measureText(t).width;c.font=`72px "${f}",${b}`;return c.measureText(t).width!==w});
+}
+async function blocker(){
+  const b=document.createElement('div');b.className='adsbox ad-banner ad-unit';b.textContent='\u00a0';
+  b.style.cssText='position:absolute;left:-999px;height:12px;width:12px';document.body.append(b);
+  await new Promise(r=>setTimeout(r,250));const hit=b.offsetHeight===0;b.remove();return hit;
+}
+async function print(parts){
+  const c=document.createElement('canvas');c.width=240;c.height=40;const x=c.getContext('2d');
+  x.font='18px Arial';x.fillStyle='#c21';x.fillText('we just met \u{1F441}',4,26);
+  const b=new TextEncoder().encode(parts.join('|')+c.toDataURL());
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,5).map(n=>n.toString(16).padStart(2,'0')).join('');
+}
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+
+async function run(){
+  const [ip,bat,hi,ads,kb,dev]=await Promise.all([
+    within(fetch('https://ipwho.is/').then(r=>r.json()),4000),
+    within(nav.getBattery?.(),800),
+    within(nav.userAgentData?.getHighEntropyValues(['model','platformVersion']),800),
+    within(blocker(),1200,false),
+    within(nav.keyboard?.getLayoutMap?.(),800),
+    within(nav.mediaDevices?.enumerateDevices(),1200,[])
+  ]);
+  const F=$('facts'),fact=(t,h,k,...src)=>row(F,t,h,k||'Your browser said so.',src);
+  const now=new Date(),hr=now.getHours(),tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const time=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),day=now.toLocaleDateString('en',{weekday:'long'});
+  const net=ip?.success?(ip.connection?.org||ip.connection?.isp||''):'';
+  const campus=/universit|college|\bschool\b|institute of tech|\bacademy\b/i.test(net);
+  const iphone=/iPhone/.test(ua),android=/Android/.test(ua),ipad=/iPad/.test(ua)||(/Mac/.test(ua)&&nav.maxTouchPoints>1),mac=/Mac/.test(ua)&&!iphone&&!ipad,win=/Windows/.test(ua);
+  const phone=iphone||android,apple=mac||iphone||ipad,gpu=gpuName();
+
+  // visits
+  let v={};try{v=JSON.parse(store.get('wjm'))||{}}catch{}
+  const n=(v.n||0)+1;store.set('wjm',JSON.stringify({n,last:Date.now()}));
+  if(n>1){$('facts').closest('main').querySelector('h1').textContent='This is not your first time here.';
+    fact(`This is your [[${n===2?'second':n===3?'third':n+'th'}]] visit. The last one was [[${new Date(v.last).toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}]].`,'This page saved **a small counter in your browser** last time. Trackers do it with cookies, which the standard itself warns can be used to **follow you across different sites**.','Saved on your last visit.',S.storage,S.cookie)}
+
+  if(ip?.success&&ip.city)fact(`You're in or near [[${[ip.city,ip.region].filter(Boolean).join(', ')}]].`,'Everything you send online carries **your IP address**, so every site sees one. Databases match addresses to places. They are **less accurate on mobile networks**.','Looked up from your IP address.',S.ip,S.look,S.mm);
+  if(net)fact(campus?`You're on the network at [[${net}]]. You probably [[study or work there]].`:`You get online through [[${net}]].`,`Your address is registered to [[${net}]]. The registries that hand out addresses keep **a public record of who holds them**.${campus?' That you study or work there is our guess.':''}`,campus?'Looked up, then guessed.':'Looked up from your IP address.',S.look,S.arin);
+  if(ip?.success&&ip.timezone?.id&&tz){
+    const off=z=>now.toLocaleString('en',{timeZone:z});let diff=false;try{diff=off(ip.timezone.id)!==off(tz)}catch{}
+    if(diff)fact(`Your clock is set to [[${tz.replace(/_/g,' ')}]], so you're [[travelling or hiding behind a VPN]].`,`Your clock says [[${tz}]] and your IP address says [[${ip.timezone.id}]]. An address can belong to **a VPN**, which would put it far from you.`,'Guessed from a mismatch.',S.intl,S.mm);
+  }
+  fact(hr<5?`It's [[${time}]] and you're [[still awake]].`:hr<9?`It's [[${time}]] on a ${day} and you're [[already on your ${phone?'phone':'computer'}]].`:(hr<17&&now.getDay()%6)?`It's [[${time}]] on a ${day}. You're [[supposed to be doing something else]].`:`It's [[${time}]] on a ${day} and [[this is what you're doing]].`,`Any page can read your clock and your time zone, which is [[${tz}]]. **There is no permission prompt.**`,'Read from your clock.',S.intl);
+
+  // device
+  let model=hi?.model||'';
+  const dims=[screen.width,screen.height].sort((a,b)=>a-b).join('x');
+  if(mac)model=({'956x1470':'13-inch MacBook Air','982x1512':'14-inch MacBook Pro','1117x1728':'16-inch MacBook Pro','1112x1710':'13-inch MacBook Air','1107x1710':'15-inch MacBook Air','932x1440':'15-inch MacBook Air'})[dims]||'Mac';
+  if(iphone)model='iPhone';if(ipad)model='iPad';if(!model)model=win?'Windows PC':android?'Android phone':'computer';
+  const chip=/^Apple M/.test(gpu)?gpu.replace('Apple ',''):gpu;
+  fact(`You're ${phone||ipad?'holding':'using'} [[${/^[aeiou]/i.test(model)?'an':'a'} ${model}]]${chip&&!/^Apple/.test(chip)?` with [[${/^M\d/.test(chip)?'an '+chip+' chip':chip+' graphics'}]]`:''}.`,`Your browser reports a [[${screen.width} by ${screen.height}]] screen${gpu?` and names your graphics chip as [[${gpu}]]`:''}. **We matched the model** from that.`,'Matched from your screen and graphics chip.',S.screen,...(gpu?[S.gpu]:[]),...(/^15/.test(model)?[S.air15]:[]));
+  if(bat&&!(bat.level===1&&bat.charging)){const p=Math.round(bat.level*100);fact(`Your battery is at [[${p}%]] and it's [[${bat.charging?'plugged in':'not plugged in'}]].`,'Your browser hands this to the page **without asking you**. The engineers behind Safari **declined to build it** because of the fingerprinting risk.','',S.bat,S.webkit)}
+  if(screen.isExtended)fact(`There's a [[second screen]] connected.`,'Your browser tells the page **whether more than one display is attached**.','',S.win);
+  const cam=(dev||[]).some(d=>d.kind==='videoinput'),mic=(dev||[]).some(d=>d.kind==='audioinput');
+  if(cam||mic)fact(`You have [[${list([cam&&'a camera',mic&&'a microphone'].filter(Boolean))}]] connected.`,'A page can check **whether they exist** without your permission. It has to ask before it can **turn them on**.','',S.media);
+
+  // language
+  let langs=[];try{const dn=new Intl.DisplayNames(['en'],{type:'language'});langs=[...new Set((nav.languages||[nav.language]).map(l=>dn.of(l.split('-')[0])))]}catch{}
+  if(langs.length)fact(langs.length>1?`You read [[${list(langs)}]].`:`You read [[${langs[0]}]].`,`Your browser sends sites a list of the languages you prefer. Yours is [[${(nav.languages||[]).join(', ')}]]. The standard warns that **this list can help identify you**.`,'',S.lang);
+  let lay='';if(kb?.get){const q=kb.get('KeyQ'),y=kb.get('KeyY');lay=q==='a'?'French-style AZERTY':y==='z'?'German-style QWERTZ':q&&/[^\x00-\x7f]/.test(q)?'non-Latin':''}
+  if(lay)fact(`You type on a [[${lay}]] keyboard.`,'Your browser lets a page ask **what each key types**.','',S.kb);
+
+  // fonts say what is installed
+  const code=Object.keys(FONTS).filter(hasFont);
+  const office=!win&&hasFont('Calibri');
+  if(code.length)fact(`You [[write code]], or you share this computer with someone who does.`,`You have [[${list(code)}]] installed, and **${code.length>1?'they are':'it is'} made for reading code**. A page can test for a font by drawing a word and measuring its width.`,'Guessed from your fonts.',S.fp,...code.map(f=>[f,FONTS[f]]));
+  if(office)fact(`You probably have [[Microsoft Office]].`,'You have [[Calibri]] installed. It was **the default font in Office from 2007**.','Guessed from your fonts.',S.fp,S.calibri);
+  const dark=matchMedia('(prefers-color-scheme:dark)').matches;
+  if(dark)fact(`You keep things in [[dark mode]].`,'Your browser reports **your light or dark setting** so pages can match it.','',S.dark);
+  if(ads)fact(`You run an [[ad blocker]].`,'This page added an empty box **named like an ad**, and [[something hid it]]. Ad blockers work from public lists of names like that one.','Tested just now.',S.easy);
+  if(nav.globalPrivacyControl||nav.doNotTrack==='1')fact(`You asked sites [[not to track you]].`,'Your browser sends that request to every site. An earlier version, Do Not Track, **stalled because too few adopted it**.','',S.gpc,S.dnt);
+  if(document.referrer){try{const h=new URL(document.referrer).hostname;if(h!==location.hostname)fact(`You came here from [[${h}]].`,'When you follow a link, your browser can tell the next site **where you came from**.','',S.ref)}catch{}}
+  try{const id=await print([ua,dims,devicePixelRatio,gpu,nav.languages,tz,nav.hardwareConcurrency,code,office]);
+    fact(`We can call you [[${id}]].`,'This code is computed from your screen, fonts, language, time zone and graphics. It is called **a fingerprint**, and **clearing your cookies does not change it**. In a 2010 test by the EFF, **83.6% of browsers were unique**.','Computed from everything above.',S.fp,S.eff)}catch{}
+
+  // guesses
+  const L=$('likes'),will=(t,h,...src)=>row(L,t,h,'A prediction.',src);
+  if(mac)will('You will pay [[$20 to $30 more a night]] for a hotel.','You are on [[a Mac]]. Orbitz found that Mac users spent **$20 to $30 more a night** on average than PC users, so it began **showing them pricier hotels first**. It said the same room cost everyone the same.',S.orbitz);
+  if(ip?.success&&ip.city)will('You will be shown [[a different price]] than someone in the next town.',`We placed you near [[${ip.city}]] without asking. Staples was caught **changing its online prices by location**. People living near a rival store generally saw lower ones.`,S.staples,S.look);
+  if(campus)will('You will be quoted [[up to $1,800 more]] for the same tutoring.','You are on [[a college network]]. In 2015 the Princeton Review charged **$6,600 to $8,400 for the same online course**, depending on the ZIP code you typed in.',S.tutor);
+  if(bat&&!bat.charging)will('You will [[overpay for a ride home]] when your battery is dying.',`You are at [[${Math.round(bat.level*100)}%]] and unplugged. Uber's head of economic research said battery level is **one of the strongest predictors** of whether you accept surge pricing. He said Uber **does not use it** to raise your fare.`,S.uber,S.bat);
+  if(dark&&!phone||hr<5||hr>=23)will('You will take [[bigger risks with your money]] after a night without sleep.',`${hr<5||hr>=23?`It is [[${time}]] and you are still here.`:'You are on a computer in [[dark mode]], so we guessed late nights.'} After one night awake, volunteers in a study shifted from **avoiding losses** to **chasing gains**.`,S.sleep);
+  if(/RTX|GTX|Radeon RX/i.test(gpu))will('You will buy a game and [[never open it]].',`You have [[${gpu}]] graphics. In 2014, about **37% of games owned on Steam** had never been loaded once.`,S.steam);
+  will('You will be shown ads for [[things you were going to buy anyway]].','In experiments at eBay, **most of the ad money** went on frequent users whose buying **the ads did not change**.',S.ebay);
+  if(ads||nav.globalPrivacyControl||nav.doNotTrack==='1')will('You will be [[tracked anyway]].','You switched on something to stop this. It helps, and this page still worked out everything above. A scan of the top million websites found **over 81,000 third parties** that appear on more than one site.',S.census);
+  if(L.children.length)$('likes-wrap').hidden=false;
+
+}
+
+// live counters
+function odo(el,str,unit){
+  const key=str.replace(/\d/g,'0')+(unit||'');
+  if(el.dataset.k!==key){el.dataset.k=key;el.textContent='';
+    for(const c of str){const i=document.createElement('i');if(/\d/.test(c)){const b=document.createElement('b');for(let n=0;n<10;n++){const x=document.createElement('span');x.dataset.n=n;b.append(x)}i.append(b)}else i.textContent=c;i.setAttribute('aria-hidden','true');i.style.userSelect='none';el.append(i)}
+    if(unit){const e=document.createElement('em');e.textContent=unit;e.setAttribute('aria-hidden','true');e.style.userSelect='none';el.append(e)}
+    const v=document.createElement('span');v.className='sr';el.append(v)}
+  [...str].forEach((c,k)=>{const b=el.children[k].querySelector('b');if(b)b.style.transform=`translateY(${-10*c}%)`});
+  el.lastChild.textContent=str+(unit?' '+unit:'');
+}
+let px=0,last=null,left=0,deep=0,here=0,gone=0,hidAt=0,tick=Date.now(),dirty=true;
+const pts=[],dwell=new Map(),cv=$('path');
+const mark=(e,tap)=>{pts.push([e.clientX/innerWidth,e.clientY/innerHeight,tap]);if(pts.length>4000)pts.shift();dirty=true};
+addEventListener('pointermove',e=>{if(last)px+=Math.hypot(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY];mark(e,false)});
+addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY];mark(e,true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){left++;hidAt=Date.now()}else if(hidAt){gone+=Date.now()-hidAt;tick=Date.now()}});
+addEventListener('resize',()=>dirty=true);
+function draw(){
+  if(dirty){dirty=false;
+    const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1,css=getComputedStyle(document.documentElement);
+    if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+    const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.lineWidth=1.5;x.lineCap='round';
+    x.strokeStyle=css.getPropertyValue('--ink');
+    for(let i=1;i<pts.length;i++){if(pts[i][2])continue;x.globalAlpha=.12+.6*(i/pts.length);x.beginPath();x.moveTo(pts[i-1][0]*w,pts[i-1][1]*h);x.lineTo(pts[i][0]*w,pts[i][1]*h);x.stroke()}
+    x.globalAlpha=1;x.fillStyle=x.strokeStyle=css.getPropertyValue('--hot');let taps=0;
+    pts.forEach(p=>{if(p[2]){taps++;x.beginPath();x.arc(p[0]*w,p[1]*h,7,0,7);x.stroke()}});
+    const e=pts.at(-1);if(e){x.beginPath();x.arc(e[0]*w,e[1]*h,4,0,7);x.fill();$('pathnote').textContent=taps?`This box is your screen. The ${taps===1?'circle is where':taps+' circles are where'} you clicked.`:'This box is your screen.'}
+  }
+  requestAnimationFrame(draw);
+}
+for(let i=0;i<30;i++)$('ticks').append(document.createElement('span'));
+function count(){
+  if(document.hidden)return;
+  const now=Date.now(),dt=Math.min(1,(now-tick)/1000);tick=now;here+=dt;
+  const sec=Math.floor(here);
+  odo($('t'),Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'));
+  [...$('ticks').children].forEach((e,i)=>e.classList.toggle('on',i<(sec%60)/2));
+  const ft=px/96/12;odo($('m'),ft<100?ft.toFixed(1):Math.round(ft).toLocaleString('en'),'feet');
+  odo($('l'),String(left));if(left)$('away').textContent=(g=>`You were gone for ${g} second${g===1?'':'s'} in total.`)(Math.max(1,Math.round(gone/1000)));
+  const max=document.documentElement.scrollHeight-innerHeight;deep=Math.min(1,Math.max(deep,max>0?scrollY/max:0));
+  odo($('s'),String(Math.round(deep*100)),'%');$('fill').style.transform=`scaleX(${deep})`;
+  const rows=[...document.querySelectorAll('details')];let best=null,bd=1e9;
+  rows.forEach(d=>{const r=d.getBoundingClientRect(),q=Math.abs((r.top+r.bottom)/2-innerHeight/2);if(q<bd&&r.bottom>0&&r.top<innerHeight){bd=q;best=d}});
+  if(best)dwell.set(best,(dwell.get(best)||0)+dt);
+  const B=$('bars');while(B.children.length<rows.length)B.append(document.createElement('span'));
+  const top=[...dwell].sort((a,b)=>b[1]-a[1])[0];if(!top)return;
+  rows.forEach((d,i)=>{B.children[i].style.transform=`scaleY(${Math.max(.02,(dwell.get(d)||0)/top[1])})`;B.children[i].classList.toggle('top',d===top[0])});
+  if(top[1]>=3)$('linger').textContent=`You spent ${Math.round(top[1])} seconds near “${top[0].dataset.t}”`;
+}
+count();setInterval(count,500);draw();
+$('forget').onclick=e=>{store.del('wjm');e.target.textContent='Deleted';e.target.disabled=true};
+run();
+</script>
+</body>
+</html>
