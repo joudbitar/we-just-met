@@ -125,7 +125,7 @@ button:disabled{opacity:.7;cursor:default}
 </ul>
 </section>
 <footer>
-<p>This page did not read your history or your other cookies, because browsers block that. What you see here is worked out in your browser and is not sent to me. Your location came from ipwho.is, which received your IP address to look it up. A visit counter is saved in this browser. <button id="forget" type="button">Delete the counter</button></p>
+<p>This page did not read your history or your other cookies, because browsers block that. What you see here is worked out in your browser and is not sent to me. Your location and network came from ipwho.is, which received your IP address to look it up. A visit counter is saved in this browser. <button id="forget" type="button">Delete the counter</button></p>
 <p>Other sites can go further. In a 2016 scan of the top million websites, trackers owned by Google, Facebook, Twitter and AdNexus each appeared on <a href="https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf" target="_blank" rel="noopener">more than 10% of them</a>, which lets one company join your visits together.</p>
 </footer>
 <div class="end">
@@ -230,6 +230,16 @@ async function print(parts){
 }
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 
+// Companies that rent out servers or run VPNs. Home and phone providers are not on it.
+const VPN=/\bvpn\b|nordvpn|expressvpn|packethub|tefincom|datacamp|cdn77|m247|31173|mullvad|proton ?(ag|vpn|technologies)|surfshark|private internet access|windscribe|cyberghost|ipvanish|netprotect|tzulo|performive|clouvider|leaseweb|\bovh\b|digitalocean|linode|akamai|vultr|choopa|constant company|hetzner|contabo|hostroyale|quadranet|psychz|zenlayer|hivelocity|cloudflare|fastly|amazon|google (cloud|llc)|oracle cloud|gthost|xtom|flokinet|hosting|data ?cent(er|re)|colocation|colocrossing/i;
+const onVpn=c=>VPN.test([c?.org,c?.isp].join(' '));
+// Phones and iPads that ask for desktop sites call themselves a Mac. Touch gives them away, and no iPad is under 700 points wide.
+function kind(ua,touch,side){
+  const fakeMac=/Mac/.test(ua)&&!/iPhone|iPad|iPod/.test(ua)&&touch>1;
+  const iphone=/iPhone|iPod/.test(ua)||fakeMac&&side<700,ipad=/iPad/.test(ua)||fakeMac&&!iphone;
+  return {iphone,ipad,mac:/Mac/.test(ua)&&!iphone&&!ipad,android:/Android/.test(ua),win:/Windows/.test(ua)};
+}
+
 async function run(){
   const [ip,bat,hi,ads,kb,dev]=await Promise.all([
     within(fetch('https://ipwho.is/').then(r=>r.json()),4000),
@@ -243,19 +253,26 @@ async function run(){
   const now=new Date(),hr=now.getHours(),tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
   const time=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),day=now.toLocaleDateString('en',{weekday:'long'});
   const net=ip?.success?(ip.connection?.org||ip.connection?.isp||''):'';
-  const campus=/universit|college|\bschool\b|institute of tech|\bacademy\b/i.test(net);
-  const iphone=/iPhone/.test(ua),android=/Android/.test(ua),ipad=/iPad/.test(ua)||(/Mac/.test(ua)&&nav.maxTouchPoints>1),mac=/Mac/.test(ua)&&!iphone&&!ipad,win=/Windows/.test(ua);
+  const vpn=!!ip?.success&&onVpn(ip.connection),place=ip?.success&&!vpn&&ip.city;
+  const campus=!vpn&&/universit|college|\bschool\b|institute of tech|\bacademy\b/i.test(net);
+  const {iphone,ipad,mac,android,win}=kind(ua,nav.maxTouchPoints,Math.min(screen.width,screen.height));
   const phone=iphone||android,apple=mac||iphone||ipad,gpu=gpuName();
 
+  if(vpn){
+    fact("Interesting, you're using [[a VPN]].",`Your address belongs to [[${net.replace(/\.$/,'')}]]. That is **a network that runs servers**, and people at home do not usually get their internet from one. A privacy relay or a work network can look the same, so this is a guess.`,'Guessed from your network.',S.look,S.mm);
+    const at=[ip.city,ip.country].filter(Boolean).join(', '),mine=tz.split('/').pop().replace(/_/g,' ');
+    let same=true;try{same=now.toLocaleString('en',{timeZone:ip.timezone.id})===now.toLocaleString('en',{timeZone:tz})}catch{}
+    if(at)fact(same?`It says you're in [[${at}]], but that's [[where the VPN is]].`:`It wants us to think you're in [[${at}]]. Your clock says [[${mine}]] time.`,`A VPN swaps **your address** for its own. It does not change **your clock**, and your browser still reports the time zone [[${tz}]].${same?' That narrows down where you are.':''}`,'Looked up, then read from your clock.',S.look,S.intl);
+  }
   // visits
   let v={};try{v=JSON.parse(store.get('wjm'))||{}}catch{}
   const n=(v.n||0)+1;store.set('wjm',JSON.stringify({n,last:Date.now()}));
   if(n>1){$('facts').closest('main').querySelector('h1').textContent='This is not your first time here.';
     fact(`This is your [[${n===2?'second':n===3?'third':n+'th'}]] visit. The last one was [[${new Date(v.last).toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}]].`,'This page saved **a small counter in your browser** last time. Trackers do it with cookies, which the standard itself warns can be used to **follow you across different sites**.','Saved on your last visit.',S.storage,S.cookie)}
 
-  if(ip?.success&&ip.city)fact(`You're in or near [[${[ip.city,ip.region].filter(Boolean).join(', ')}]].`,'Everything you send online carries **your IP address**, so every site sees one. Databases match addresses to places. They are **less accurate on mobile networks**.','Looked up from your IP address.',S.ip,S.look,S.mm);
-  if(net)fact(campus?`You're on the network at [[${net}]]. You probably [[study or work there]].`:`You get online through [[${net}]].`,`Your address is registered to [[${net}]]. The registries that hand out addresses keep **a public record of who holds them**.${campus?' That you study or work there is our guess.':''}`,campus?'Looked up, then guessed.':'Looked up from your IP address.',S.look,S.arin);
-  if(ip?.success&&ip.timezone?.id&&tz){
+  if(place)fact(`You're in or near [[${[ip.city,ip.region].filter(Boolean).join(', ')}]].`,'Everything you send online carries **your IP address**, so every site sees one. Databases match addresses to places. They are **less accurate on mobile networks**.','Looked up from your IP address.',S.ip,S.look,S.mm);
+  if(net&&!vpn)fact(campus?`You're on the network at [[${net}]]. You probably [[study or work there]].`:`You get online through [[${net}]].`,`Your address is registered to [[${net}]]. The registries that hand out addresses keep **a public record of who holds them**.${campus?' That you study or work there is our guess.':''}`,campus?'Looked up, then guessed.':'Looked up from your IP address.',S.look,S.arin);
+  if(!vpn&&ip?.success&&ip.timezone?.id&&tz){
     const off=z=>now.toLocaleString('en',{timeZone:z});let diff=false;try{diff=off(ip.timezone.id)!==off(tz)}catch{}
     if(diff)fact(`Your clock is set to [[${tz.replace(/_/g,' ')}]], so you're [[travelling or hiding behind a VPN]].`,`Your clock says [[${tz}]] and your IP address says [[${ip.timezone.id}]]. An address can belong to **a VPN**, which would put it far from you.`,'Guessed from a mismatch.',S.intl,S.mm);
   }
@@ -295,7 +312,7 @@ async function run(){
   // guesses
   const L=$('likes'),will=(t,h,...src)=>row(L,t,h,'A prediction.',src);
   if(mac)will('You will pay [[$20 to $30 more a night]] for a hotel.','You are on [[a Mac]]. Orbitz found that Mac users spent **$20 to $30 more a night** on average than PC users, so it began **showing them pricier hotels first**. It said the same room cost everyone the same.',S.orbitz);
-  if(ip?.success&&ip.city)will('You will be shown [[a different price]] than someone in the next town.',`We placed you near [[${ip.city}]] without asking. Staples was caught **changing its online prices by location**. People living near a rival store generally saw lower ones.`,S.staples,S.look);
+  if(place)will('You will be shown [[a different price]] than someone in the next town.',`We placed you near [[${ip.city}]] without asking. Staples was caught **changing its online prices by location**. People living near a rival store generally saw lower ones.`,S.staples,S.look);
   if(campus)will('You will be quoted [[up to $1,800 more]] for the same tutoring.','You are on [[a college network]]. In 2015 the Princeton Review charged **$6,600 to $8,400 for the same online course**, depending on the ZIP code you typed in.',S.tutor);
   if(bat&&!bat.charging)will('You will [[overpay for a ride home]] when your battery is dying.',`You are at [[${Math.round(bat.level*100)}%]] and unplugged. Uber's head of economic research said battery level is **one of the strongest predictors** of whether you accept surge pricing. He said Uber **does not use it** to raise your fare.`,S.uber,S.bat);
   if(dark&&!phone||hr<5||hr>=23)will('You will take [[bigger risks with your money]] after a night without sleep.',`${hr<5||hr>=23?`It is [[${time}]] and you are still here.`:'You are on a computer in [[dark mode]], so we guessed late nights.'} After one night awake, volunteers in a study shifted from **avoiding losses** to **chasing gains**.`,S.sleep);

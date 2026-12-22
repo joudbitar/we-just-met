@@ -12,6 +12,7 @@ You open it and it reads back your city, your network, your laptop, your battery
 
 - You open the page, and it asks your browser what it will share without a permission prompt.
 - Your IP address gets looked up for a city and a network name. On a college network it can name the college.
+- If the network belongs to a VPN or a hosting company, it tells you it noticed, and points out that your clock still gives away your time zone.
 - Each line has a "Show how" that explains where the fact came from and links to the source.
 - The predictions come from simple rules. An unplugged battery brings up what Uber learned about low batteries and surge pricing.
 - At the bottom it draws the path your pointer took and shows which line you spent longest near.
